@@ -5,6 +5,7 @@ abstract: —
 date: 1950-09-04
 ---
 
+---
 
 **Donnerstag, der 4. September 1950, 21:50 Uhr, Ravenclaw-Schlafsaal, Hogwarts.**
 

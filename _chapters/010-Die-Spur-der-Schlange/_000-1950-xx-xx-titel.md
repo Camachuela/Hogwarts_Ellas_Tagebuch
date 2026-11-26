@@ -1,5 +1,5 @@
 ---
-title: 'Titel: Aliteration'
+title: 'xx.xx.xxx: Aliteration'
 slug: eintrag-000
 abstract: One Line Summary
 date: 1950-09-01

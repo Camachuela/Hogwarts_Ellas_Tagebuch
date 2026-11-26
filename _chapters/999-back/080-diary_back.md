@@ -1,7 +1,7 @@
 ---
-title: Buchrückseite
 slug: paperback
-disable_toc: true
+title: Buchrückseite
+abstract:
 ---
 <p align="center">
   <a href="{{ '/index.html' | relative_url }}">
