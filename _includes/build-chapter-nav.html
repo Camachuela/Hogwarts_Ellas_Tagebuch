@@ -58,6 +58,8 @@
                 </a>
               {% endif %}
             </li>
+          {% elsif i_schuljahr_folder and i_schuljahr_folder != i_prev_schuljahr_folder %}
+            <li class="divider" style="display: none;"></li>
           {% endif %}
 
           {% if i_chapter_is_schuljahr_index %}
@@ -108,3 +110,71 @@
   </div>
   {% endcapture %}
 {% endunless %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const headers = document.querySelectorAll('.book-summary li.header');
+
+    headers.forEach(header => {
+        header.style.cursor = 'pointer';
+
+        const link = header.querySelector('a');
+        const targetUrl = link ? link.getAttribute('href') : null;
+
+        let nextEl = header.nextElementSibling;
+        let chapters = [];
+
+        while(nextEl && !nextEl.classList.contains('header') && !nextEl.classList.contains('divider')) {
+            if (nextEl.classList.contains('chapter')) {
+                chapters.push(nextEl);
+            }
+            nextEl = nextEl.nextElementSibling;
+        }
+
+        // 1. Fester Status: Ist das Schuljahr gerade aktiv/offen?
+        let isOpen = chapters.some(ch => ch.classList.contains('active'));
+
+        // 2. Grundzustand beim Laden der Seite herstellen
+        chapters.forEach(ch => {
+            ch.style.display = isOpen ? 'block' : 'none';
+        });
+
+        let clickTimeout = null;
+
+        header.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            if (clickTimeout === null) {
+                // Der Browser wartet 300 Millisekunden, um zu prüfen, ob es ein Doppelklick wird
+                clickTimeout = setTimeout(function() {
+
+                    // Status umkehren (aus offen mach zu, aus zu mach offen)
+                    isOpen = !isOpen;
+
+                    // Neue Sichtbarkeit anwenden
+                    chapters.forEach(ch => {
+                        ch.style.display = isOpen ? 'block' : 'none';
+                    });
+
+                    clickTimeout = null; // Timer zurücksetzen
+                }, 300);
+            }
+        });
+
+        header.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+
+            // Stoppt das Auf-/Zuklappen des einfachen Klicks sofort
+            if (clickTimeout !== null) {
+                clearTimeout(clickTimeout);
+                clickTimeout = null;
+            }
+
+            // Leitet stattdessen zur Übersichtsseite weiter
+            if (targetUrl) {
+                window.location.href = targetUrl;
+            }
+        });
+    });
+});
+</script>

@@ -101,7 +101,7 @@ Dies ist ein reines Fan-Projekt. Harry Potter, Hogwarts und die Wizarding World 
       <br>
     <dt>Düstere Hintergründe & Traumata</dt>
       <dd><strong>Kriegskontext:</strong> Indirekte und direkte Verweise auf Kriegserlebnisse, Bombardierungen und die psychischen Folgen von Zerstörung (historischer Kontext 1940er/50er Jahre).</dd>
-      <dd><strong>Gewalt, Verletzung und Tod (explizit auch bei Minderjährigen):</strong> Explizite oder implizite Beschreibungen von physischer und psychischer Gewalt, schweren Verletzungen und Todesfällen. Dies schließt ausdrücklich auch Schüler, Kinder und Jugendliche mit ein.</dd>
+      <dd><strong>Gewalt, Verletzung und Tod:</strong> Explizite oder implizite Beschreibungen von physischer und psychischer Gewalt, Blut, teils drastisch geschilderten Verletzungen sowie Todesfällen. Dies schließt ausdrücklich auch Schüler, Kinder und Jugendliche mit ein.</dd>
     </dl>
   </div>
 </div>
@@ -162,42 +162,58 @@ Dies ist ein reines Fan-Projekt. Harry Potter, Hogwarts und die Wizarding World 
   }
 
   .front, .back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-    font-weight: 500;
+      position: absolute;
+      width: 100%;
+      height: 100%;
 
-    /* DYNAMIK: Nutzt die aktuelle Schriftfarbe für Text und Rahmen */
-    color: currentColor;
-    border: 2px solid currentColor;
+      /* Klassische Zentrierung */
+      display: block;
+      text-align: center;
+      line-height: 56px;
 
-    /* SCHIMMER: Ein ganz zarter heller Schein (weiß-transparent) */
-    /* Das sorgt dafür, dass er sich minimal vom Hintergrund abhebt */
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      font-weight: 500;
 
-    /* SCHATTEN: Ein weicher Schatten, der wie Graphitstaub wirkt */
-    box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
-  }
+      color: currentColor;
+      border: 2px solid currentColor;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+      box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.15);
 
-  .back {
-    transform: rotateX(180deg);
-    /* Die Rückseite bekommt einen etwas stärkeren Schimmer-Effekt */
-    background: rgba(255, 255, 255, 0.12);
-  }
+      /* Der Übergang steuert jetzt auch das weiche Ein- und Ausblenden */
+      transition: all 0.3s ease;
+    }
 
-  /* Wenn du mit der Maus drüber fährst, verstärkt sich der Schimmer */
-  .btn-flip-sketch:hover .front {
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
-  }
+    .front {
+      /* WICHTIG für Firefox: Den Startwinkel explizit angeben */
+      transform: rotateX(0deg);
+      opacity: 1; /* Standardmäßig sichtbar */
+    }
+
+    .back {
+      transform: rotateX(180deg);
+      opacity: 0; /* Standardmäßig unsichtbar */
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hover-Effekt */
+    .btn-flip-sketch:hover .front {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ======================================================== */
+    /* NEU: Die kugelsichere Umschaltung der Deckkraft für Firefox */
+    /* ======================================================== */
+
+    #trigger-toggle:checked ~ .flip-container .inner .front {
+      opacity: 0; /* Versteckt "Aufdecken" sanft während der Drehung */
+    }
+
+    #trigger-toggle:checked ~ .flip-container .inner .back {
+      opacity: 1; /* Zeigt "Verstecken" sanft während der Drehung */
+    }
 
   /* Der Blur-Inhalt */
   /* Der Content-Container muss ebenfalls zentriert sein */
